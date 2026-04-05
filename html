@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Erg Chebbi Luxury — Merzouga Desert Experiences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════
+   DESIGN SYSTEM — ERG CHEBBI LUXURY
+═══════════════════════════════════════════ */
+:root {
+  --gold:       #c8922a;
+  --gold-light: #e8c06a;
+  --gold-pale:  #f5e4b8;
+  --sand:       #d4b896;
+  --dusk:       #8b6e52;
+  --night:      #0c0804;
+  --deep:       #140e08;
+  --warm:       #1e1610;
+  --ember:      #2e1e0e;
+  --text:       #f0e8d8;
+  --text-soft:  #b8a88a;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body:  'Jost', sans-serif;
+  --ease-silk:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:   cubic-bezier(0.0, 0.0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: var(–font-body);
+background: var(–night);
+color: var(–text);
+overflow-x: hidden;
+cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+position: fixed; top: 0; left: 0; z-index: 9999;
+width: 12px; height: 12px;
+background: var(–gold);
+border-radius: 50%;
+pointer-events: none;
+transform: translate(-50%,-50%);
+transition: transform 0.08s var(–ease-out), width 0.3s, height 0.3s, background 0.3s;
+mix-blend-mode: difference;
+}
+.cursor.hover { width: 40px; height: 40px; background: var(–gold-light); }
+.cursor-ring {
+position: fixed; top: 0; left: 0; z-index: 9998;
+width: 36px; height: 36px;
+border: 1px solid rgba(200,146,42,0.5);
+border-radius: 50%;
+pointer-events: none;
+transform: translate(-50%,-50%);
+transition: transform 0.18s var(–ease-out);
+}
+
+/* ═══ CANVAS BACKGROUND ═══ */
+#bg-canvas {
+position: fixed; inset: 0; z-index: 0;
+pointer-events: none;
+}
+
+/* ═══ NAV ═══ */
+nav {
+position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+padding: 1.5rem 3rem;
+display: flex; align-items: center; justify-content: space-between;
+transition: background 0.6s, backdrop-filter 0.6s, padding 0.4s;
+}
+nav.scrolled {
+background: rgba(12,8,4,0.88);
+backdrop-filter: blur(24px);
+padding: 1rem 3rem;
+border-bottom: 1px solid rgba(200,146,42,0.12);
+}
+.nav-logo {
+font-family: var(–font-serif);
+font-size: 1.5rem;
+font-weight: 300;
+letter-spacing: 0.08em;
+color: var(–text);
+text-decoration: none;
+}
+.nav-logo span { color: var(–gold); }
+.nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+.nav-links a {
+font-size: 0.75rem;
+font-weight: 500;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+color: var(–text-soft);
+text-decoration: none;
+transition: color 0.3s;
+position: relative;
+}
+.nav-links a::after {
+content: ‘’; position: absolute; bottom: -4px; left: 0; right: 0;
+height: 1px; background: var(–gold);
+transform: scaleX(0); transform-origin: left;
+transition: transform 0.4s var(–ease-silk);
+}
+.nav-links a:hover { color: var(–gold-light); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+padding: 0.65rem 1.6rem;
+background: transparent;
+border: 1px solid var(–gold);
+color: var(–gold);
+font-family: var(–font-body);
+font-size: 0.72rem;
+font-weight: 500;
+letter-spacing: 0.16em;
+text-transform: uppercase;
+cursor: none;
+transition: background 0.3s, color 0.3s;
+text-decoration: none;
+}
+.nav-cta:hover { background: var(–gold); color: var(–night); }
+
+/* ═══ HERO ═══ */
+#hero {
+position: relative; z-index: 10;
+min-height: 100svh;
+display: flex; flex-direction: column; justify-content: flex-end;
+padding: 0 3rem 6rem;
+overflow: hidden;
+}
+.hero-media {
+position: absolute; inset: 0; z-index: 0;
+overflow: hidden;
+}
+.hero-media img, .hero-media video {
+width: 100%; height: 100%;
+object-fit: cover;
+transition: opacity 1.2s;
+}
+.hero-overlay {
+position: absolute; inset: 0; z-index: 1;
+background: linear-gradient(
+to top,
+rgba(12,8,4,0.95) 0%,
+rgba(12,8,4,0.5) 40%,
+rgba(12,8,4,0.15) 100%
+);
+}
+.hero-content { position: relative; z-index: 2; max-width: 780px; }
+.hero-eyebrow {
+display: inline-flex; align-items: center; gap: 1rem;
+font-size: 0.68rem; font-weight: 500;
+letter-spacing: 0.36em; text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 1.5rem;
+opacity: 0; transform: translateY(16px);
+animation: fadeUp 0.9s var(–ease-silk) 0.3s forwards;
+}
+.hero-eyebrow::before {
+content: ‘’; width: 2.5rem; height: 1px;
+background: var(–gold);
+}
+.hero-title {
+font-family: var(–font-serif);
+font-size: clamp(3.5rem, 8vw, 7rem);
+font-weight: 300;
+line-height: 1.0;
+letter-spacing: -0.01em;
+margin-bottom: 1.5rem;
+opacity: 0; transform: translateY(24px);
+animation: fadeUp 1s var(–ease-silk) 0.5s forwards;
+}
+.hero-title em { font-style: italic; color: var(–gold-light); }
+.hero-desc {
+font-size: 1rem; font-weight: 300;
+line-height: 1.85; color: var(–text-soft);
+max-width: 520px;
+margin-bottom: 2.5rem;
+opacity: 0; transform: translateY(20px);
+animation: fadeUp 1s var(–ease-silk) 0.7s forwards;
+}
+.hero-actions {
+display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+opacity: 0; transform: translateY(16px);
+animation: fadeUp 1s var(–ease-silk) 0.9s forwards;
+}
+.btn-primary {
+padding: 1rem 2.4rem;
+background: var(–gold);
+color: var(–night);
+font-family: var(–font-body);
+font-size: 0.75rem; font-weight: 600;
+letter-spacing: 0.16em; text-transform: uppercase;
+text-decoration: none; cursor: none;
+transition: background 0.3s, transform 0.3s;
+display: inline-flex; align-items: center; gap: 0.7rem;
+}
+.btn-primary:hover { background: var(–gold-light); transform: translateY(-2px); }
+.btn-ghost {
+font-size: 0.72rem; font-weight: 500;
+letter-spacing: 0.14em; text-transform: uppercase;
+color: var(–text-soft); text-decoration: none; cursor: none;
+border-bottom: 1px solid rgba(184,168,138,0.3);
+padding-bottom: 2px;
+transition: color 0.3s, border-color 0.3s;
+}
+.btn-ghost:hover { color: var(–gold-light); border-color: var(–gold-light); }
+
+/* hero scroll indicator */
+.scroll-hint {
+position: absolute; bottom: 2.5rem; right: 3rem; z-index: 2;
+display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+opacity: 0; animation: fadeUp 1s var(–ease-silk) 1.4s forwards;
+}
+.scroll-hint span {
+font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase;
+color: var(–text-soft); writing-mode: vertical-rl;
+}
+.scroll-hint .line {
+width: 1px; height: 3rem;
+background: linear-gradient(to bottom, var(–gold), transparent);
+animation: pulse-line 2s ease-in-out infinite;
+}
+@keyframes pulse-line {
+0%, 100% { opacity: 0.3; transform: scaleY(0.6); transform-origin: top; }
+50% { opacity: 1; transform: scaleY(1); }
+}
+
+/* ═══ SECTION BASE ═══ */
+section { position: relative; z-index: 10; }
+
+.container {
+max-width: 1280px;
+margin: 0 auto;
+padding: 0 3rem;
+}
+
+/* ═══ SERVICES / EXPERIENCES ═══ */
+#experiences {
+padding: 8rem 0;
+}
+.section-label {
+display: inline-flex; align-items: center; gap: 0.8rem;
+font-size: 0.65rem; font-weight: 500;
+letter-spacing: 0.38em; text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 1.2rem;
+}
+.section-label::before { content: ‘’; width: 1.8rem; height: 1px; background: var(–gold); }
+.section-title {
+font-family: var(–font-serif);
+font-size: clamp(2.8rem, 5vw, 4.5rem);
+font-weight: 300; line-height: 1.1;
+margin-bottom: 1rem;
+}
+.section-desc {
+font-size: 0.95rem; font-weight: 300;
+line-height: 1.9; color: var(–text-soft);
+max-width: 520px; margin-bottom: 4rem;
+}
+
+/* Experience cards grid */
+.exp-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+gap: 1.5px;
+background: rgba(200,146,42,0.08);
+border: 1px solid rgba(200,146,42,0.08);
+}
+.exp-card {
+position: relative;
+overflow: hidden;
+aspect-ratio: 4/5;
+cursor: none;
+background: var(–deep);
+}
+.exp-card-media {
+position: absolute; inset: 0;
+overflow: hidden;
+}
+.exp-card-media img {
+width: 100%; height: 100%;
+object-fit: cover;
+transition: transform 0.9s var(–ease-silk), filter 0.6s;
+filter: brightness(0.7) saturate(0.85);
+}
+.exp-card:hover .exp-card-media img {
+transform: scale(1.08);
+filter: brightness(0.55) saturate(1.1);
+}
+/* Video overlay for cards */
+.exp-card-video {
+position: absolute; inset: 0; opacity: 0;
+transition: opacity 0.8s;
+object-fit: cover; width: 100%; height: 100%;
+}
+.exp-card:hover .exp-card-video { opacity: 1; }
+.exp-card-overlay {
+position: absolute; inset: 0;
+background: linear-gradient(to top, rgba(12,8,4,0.92) 0%, rgba(12,8,4,0.2) 60%, transparent 100%);
+}
+.exp-card-content {
+position: absolute; bottom: 0; left: 0; right: 0;
+padding: 2rem;
+transform: translateY(3rem);
+transition: transform 0.6s var(–ease-silk);
+}
+.exp-card:hover .exp-card-content { transform: translateY(0); }
+.exp-tag {
+display: inline-block;
+font-size: 0.58rem; font-weight: 600;
+letter-spacing: 0.28em; text-transform: uppercase;
+color: var(–gold);
+border: 1px solid rgba(200,146,42,0.4);
+padding: 0.3rem 0.8rem;
+margin-bottom: 0.8rem;
+backdrop-filter: blur(8px);
+background: rgba(12,8,4,0.4);
+}
+.exp-title {
+font-family: var(–font-serif);
+font-size: 1.9rem; font-weight: 300;
+line-height: 1.15;
+margin-bottom: 0.5rem;
+}
+.exp-desc {
+font-size: 0.82rem; font-weight: 300;
+line-height: 1.75; color: var(–text-soft);
+opacity: 0;
+transition: opacity 0.5s 0.1s;
+max-height: 4.5rem; overflow: hidden;
+}
+.exp-card:hover .exp-desc { opacity: 1; }
+.exp-price {
+display: flex; align-items: center; justify-content: space-between;
+margin-top: 1.2rem;
+padding-top: 1rem;
+border-top: 1px solid rgba(200,146,42,0.2);
+opacity: 0; transition: opacity 0.5s 0.15s;
+}
+.exp-card:hover .exp-price { opacity: 1; }
+.exp-price-from { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(–text-soft); }
+.exp-price-val { font-family: var(–font-serif); font-size: 1.5rem; color: var(–gold-light); }
+.exp-arrow {
+width: 2.4rem; height: 2.4rem;
+border: 1px solid rgba(200,146,42,0.4);
+display: flex; align-items: center; justify-content: center;
+transition: background 0.3s;
+}
+.exp-card:hover .exp-arrow { background: var(–gold); color: var(–night); }
+
+/* ═══ DYNAMIC BG SCENE INDICATOR ═══ */
+.scene-pill {
+position: fixed; bottom: 2rem; left: 50%;
+transform: translateX(-50%);
+z-index: 200;
+display: inline-flex; align-items: center; gap: 0.6rem;
+padding: 0.5rem 1.2rem;
+background: rgba(12,8,4,0.7);
+border: 1px solid rgba(200,146,42,0.25);
+backdrop-filter: blur(16px);
+font-size: 0.6rem; letter-spacing: 0.22em; text-transform: uppercase;
+color: var(–gold);
+pointer-events: none;
+transition: opacity 0.5s;
+opacity: 0;
+}
+.scene-pill.visible { opacity: 1; }
+.scene-pill .dot {
+width: 6px; height: 6px;
+border-radius: 50%;
+background: var(–gold);
+animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+/* ═══ ABOUT / MARQUEE ═══ */
+#about { padding: 7rem 0; overflow: hidden; }
+.marquee-track {
+display: flex; gap: 4rem;
+animation: marquee 28s linear infinite;
+white-space: nowrap;
+margin-bottom: 1rem;
+}
+.marquee-track.reverse { animation-direction: reverse; animation-duration: 36s; }
+.marquee-item {
+font-family: var(–font-serif);
+font-size: clamp(2rem, 4vw, 3.5rem);
+font-weight: 300; font-style: italic;
+color: rgba(200,146,42,0.12);
+flex-shrink: 0;
+}
+.marquee-item.highlight { color: rgba(200,146,42,0.3); }
+@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+.about-grid {
+display: grid; grid-template-columns: 1fr 1fr;
+gap: 5rem; align-items: center;
+padding: 5rem 0;
+}
+.about-media {
+position: relative; aspect-ratio: 3/4; overflow: hidden;
+}
+.about-media img {
+width: 100%; height: 100%;
+object-fit: cover;
+filter: sepia(15%) saturate(1.1);
+}
+.about-media::before {
+content: ‘’; position: absolute; inset: 0; z-index: 1;
+background: linear-gradient(135deg, rgba(200,146,42,0.08), transparent 60%);
+}
+.about-media-frame {
+position: absolute; top: -1.5rem; right: -1.5rem; bottom: 1.5rem; left: 1.5rem;
+border: 1px solid rgba(200,146,42,0.25);
+z-index: -1;
+}
+.about-stat {
+position: absolute; bottom: 2rem; left: -2.5rem; z-index: 2;
+background: var(–deep);
+border: 1px solid rgba(200,146,42,0.18);
+padding: 1.4rem 2rem;
+backdrop-filter: blur(12px);
+}
+.about-stat-num {
+font-family: var(–font-serif);
+font-size: 2.8rem; font-weight: 300;
+color: var(–gold-light); line-height: 1;
+}
+.about-stat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(–text-soft); }
+
+/* ═══ GALLERY ═══ */
+#gallery { padding: 7rem 0; }
+.gallery-masonry {
+columns: 3; gap: 1.5px;
+background: rgba(200,146,42,0.06);
+}
+.gallery-item {
+break-inside: avoid; margin-bottom: 1.5px;
+overflow: hidden; position: relative; cursor: none;
+}
+.gallery-item img {
+width: 100%; display: block;
+transition: transform 0.8s var(–ease-silk), filter 0.5s;
+filter: sepia(8%) saturate(0.9);
+}
+.gallery-item:hover img { transform: scale(1.05); filter: sepia(0%) saturate(1.1); }
+.gallery-item-overlay {
+position: absolute; inset: 0;
+background: rgba(12,8,4,0.0);
+transition: background 0.4s;
+display: flex; align-items: center; justify-content: center;
+}
+.gallery-item:hover .gallery-item-overlay { background: rgba(12,8,4,0.25); }
+
+/* ═══ TESTIMONIALS ═══ */
+#reviews { padding: 7rem 0; }
+.reviews-track {
+display: flex; gap: 2rem; overflow-x: auto; scrollbar-width: none;
+padding-bottom: 1rem;
+scroll-snap-type: x mandatory;
+}
+.reviews-track::-webkit-scrollbar { display: none; }
+.review-card {
+flex: 0 0 400px; scroll-snap-align: start;
+background: rgba(20,14,8,0.8);
+border: 1px solid rgba(200,146,42,0.12);
+padding: 2.5rem;
+backdrop-filter: blur(12px);
+transition: border-color 0.4s;
+}
+.review-card:hover { border-color: rgba(200,146,42,0.3); }
+.stars { color: var(–gold); font-size: 0.8rem; margin-bottom: 1.2rem; letter-spacing: 0.1em; }
+.review-text {
+font-family: var(–font-serif);
+font-size: 1.15rem; font-weight: 300; font-style: italic;
+line-height: 1.7; color: var(–text);
+margin-bottom: 1.5rem;
+}
+.review-author { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(–gold); }
+.review-country { font-size: 0.68rem; color: var(–text-soft); margin-top: 0.25rem; }
+
+/* ═══ BOOKING CTA ═══ */
+#book {
+padding: 8rem 0;
+text-align: center;
+}
+.book-inner {
+position: relative; overflow: hidden;
+padding: 6rem 3rem;
+background: linear-gradient(135deg, var(–warm) 0%, var(–deep) 60%, rgba(200,146,42,0.06) 100%);
+border: 1px solid rgba(200,146,42,0.15);
+}
+.book-inner::before {
+content: ‘’; position: absolute; inset: 0;
+background: radial-gradient(ellipse at 50% 120%, rgba(200,146,42,0.12), transparent 65%);
+}
+.book-title {
+font-family: var(–font-serif);
+font-size: clamp(2.5rem, 5vw, 4rem);
+font-weight: 300; line-height: 1.1;
+margin-bottom: 1.2rem;
+position: relative;
+}
+.book-desc {
+font-size: 0.95rem; color: var(–text-soft); font-weight: 300;
+line-height: 1.85; max-width: 480px;
+margin: 0 auto 2.5rem;
+position: relative;
+}
+.book-actions { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; position: relative; }
+.book-features {
+display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+margin-top: 3rem; padding-top: 2.5rem;
+border-top: 1px solid rgba(200,146,42,0.1);
+position: relative;
+}
+.book-feat { text-align: center; }
+.book-feat-icon { font-size: 1.4rem; margin-bottom: 0.5rem; }
+.book-feat-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(–text-soft); }
+
+/* ═══ FOOTER ═══ */
+footer {
+position: relative; z-index: 10;
+border-top: 1px solid rgba(200,146,42,0.1);
+padding: 4rem 0 2.5rem;
+}
+.footer-grid {
+display: grid; grid-template-columns: 1.6fr 1fr 1fr;
+gap: 4rem; margin-bottom: 3rem;
+}
+.footer-brand {
+font-family: var(–font-serif);
+font-size: 1.6rem; font-weight: 300;
+margin-bottom: 1rem;
+}
+.footer-brand span { color: var(–gold); }
+.footer-desc { font-size: 0.82rem; font-weight: 300; line-height: 1.85; color: var(–text-soft); max-width: 280px; }
+.footer-heading { font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(–gold); margin-bottom: 1.2rem; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+.footer-links a { font-size: 0.82rem; font-weight: 300; color: var(–text-soft); text-decoration: none; transition: color 0.3s; cursor: none; }
+.footer-links a:hover { color: var(–gold-light); }
+.footer-bottom {
+padding-top: 2rem;
+border-top: 1px solid rgba(200,146,42,0.08);
+display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 0.7rem; color: var(–text-soft); opacity: 0.5; }
+
+/* ═══ REVEAL ANIMATION ═══ */
+.reveal {
+opacity: 0; transform: translateY(32px);
+transition: opacity 0.8s var(–ease-silk), transform 0.8s var(–ease-silk);
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+@keyframes fadeUp {
+to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══ SCENE TRANSITION ═══ */
+#scene-flash {
+position: fixed; inset: 0; z-index: 5;
+pointer-events: none; opacity: 0;
+transition: opacity 0.8s;
+}
+
+/* ═══ MOBILE ═══ */
+@media (max-width: 768px) {
+nav { padding: 1.2rem 1.5rem; }
+nav.scrolled { padding: 0.8rem 1.5rem; }
+.nav-links, .nav-cta { display: none; }
+#hero { padding: 0 1.5rem 5rem; }
+.container { padding: 0 1.5rem; }
+.about-grid { grid-template-columns: 1fr; gap: 3rem; }
+.about-stat { left: 0; }
+.gallery-masonry { columns: 2; }
+.footer-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+.footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+body { cursor: auto; }
+.cursor, .cursor-ring { display: none; }
+.exp-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- Custom cursor -->
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- Animated canvas background -->
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- Scene flash overlay -->
+
+<div id="scene-flash"></div>
+
+<!-- Scene indicator -->
+
+<div class="scene-pill" id="scene-pill">
+  <div class="dot"></div>
+  <span id="scene-name">Desert</span>
+</div>
+
+<!-- ═══ NAVIGATION ═══ -->
+
+<nav id="main-nav">
+  <a href="#" class="nav-logo">Erg Chebbi <span>Luxury</span></a>
+  <ul class="nav-links">
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="#book" class="nav-cta">Reserve Now</a>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+
+<section id="hero">
+  <div class="hero-media" id="hero-media">
+    <!-- Media injected by JS -->
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Merzouga · Erg Chebbi · Morocco</p>
+    <h1 class="hero-title">Where the <em>Sahara</em><br>meets luxury</h1>
+    <p class="hero-desc">Exclusive desert experiences in the heart of Erg Chebbi — luxury camp stays, camel trekking, quad adventures, and private 4×4 expeditions across Morocco's most spectacular dunes.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary">
+        Reserve Your Stay
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#experiences" class="btn-ghost">Explore Experiences</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCES ═══ -->
+
+<section id="experiences">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">Our Offerings</p>
+      <h2 class="section-title">Curated desert<br>experiences</h2>
+      <p class="section-desc">Each experience is crafted for the discerning traveller seeking authentic Saharan luxury with seamless organisation.</p>
+    </div>
+    <div class="exp-grid" id="exp-grid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+
+<section id="about">
+  <div style="overflow:hidden; margin-bottom: -1px;">
+    <div class="marquee-track" id="marquee1"></div>
+    <div class="marquee-track reverse" id="marquee2"></div>
+  </div>
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-media">
+        <img id="about-img" src="" alt="Merzouga desert" loading="lazy"/>
+        <div class="about-media-frame"></div>
+        <div class="about-stat">
+          <div class="about-stat-num">12+</div>
+          <div class="about-stat-label">Years in Merzouga</div>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title" style="font-size:clamp(2.2rem,4vw,3.5rem)">Born from the<br><em>dunes</em></h2>
+        <p style="font-size:0.92rem; line-height:1.9; color:var(--text-soft); font-weight:300; margin: 1.2rem 0 1.8rem;">We are a family-based team rooted in Merzouga, offering hand-curated desert journeys since 2012. Every experience is personally organised with attention to comfort, culture, and the raw beauty of Erg Chebbi.</p>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:2rem;">
+          <div style="padding:1.2rem; border:1px solid rgba(200,146,42,0.15); background:rgba(20,14,8,0.6);">
+            <div style="font-family:var(--font-serif); font-size:2.2rem; color:var(--gold-light);">500+</div>
+            <div style="font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-soft);">Happy Travellers</div>
+          </div>
+          <div style="padding:1.2rem; border:1px solid rgba(200,146,42,0.15); background:rgba(20,14,8,0.6);">
+            <div style="font-family:var(--font-serif); font-size:2.2rem; color:var(--gold-light);">4.9★</div>
+            <div style="font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--text-soft);">Average Rating</div>
+          </div>
+        </div>
+        <a href="#book" class="btn-primary">Begin Your Journey</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GALLERY ═══ -->
+
+<section id="gallery">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <p class="section-label">Visual Journey</p>
+      <h2 class="section-title">The Sahara<br>in frames</h2>
+    </div>
+    <div class="gallery-masonry reveal" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+
+<section id="reviews">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <p class="section-label">Guest Voices</p>
+      <h2 class="section-title">Stories from<br>the <em>dunes</em></h2>
+    </div>
+    <div class="reviews-track">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The most magical nights of my life — sleeping under a canopy of stars in the most comfortable luxury tent I could imagine."</p>
+        <div class="review-author">Sarah M.</div>
+        <div class="review-country">United Kingdom</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The camel trek at sunrise was absolutely breathtaking. Our guide knew every dune by name and shared incredible stories of the Sahara."</p>
+        <div class="review-author">Jean-Pierre L.</div>
+        <div class="review-country">France</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The 4x4 expedition took us to places no tourist bus ever reaches. Raw, wild, and indescribably beautiful. We'll return next year."</p>
+        <div class="review-author">Andreas K.</div>
+        <div class="review-country">Germany</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Booking was effortless, the transfer from the airport was perfectly timed, and the camp exceeded every expectation we had."</p>
+        <div class="review-author">Yuki T.</div>
+        <div class="review-country">Japan</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"The quad biking on the dunes was pure adrenaline. The team was professional, safe, and genuinely passionate about the desert."</p>
+        <div class="review-author">Miguel R.</div>
+        <div class="review-country">Spain</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BOOKING CTA ═══ -->
+
+<section id="book">
+  <div class="container">
+    <div class="book-inner reveal">
+      <h2 class="book-title">Plan your private<br><em>Sahara escape</em></h2>
+      <p class="book-desc">Choose one experience or combine camp nights, camel rides, quad tours, and 4×4 expeditions into a seamless personal itinerary.</p>
+      <div class="book-actions">
+        <a href="mailto:info@ergchebibiluxury.com" class="btn-primary">
+          Send a Request
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://wa.me/212600000000" class="btn-ghost">WhatsApp Us</a>
+      </div>
+      <div class="book-features">
+        <div class="book-feat"><div class="book-feat-icon">🌙</div><div class="book-feat-label">Luxury camp stays</div></div>
+        <div class="book-feat"><div class="book-feat-icon">🐪</div><div class="book-feat-label">Camel trekking</div></div>
+        <div class="book-feat"><div class="book-feat-icon">🏎️</div><div class="book-feat-label">Quad adventures</div></div>
+        <div class="book-feat"><div class="book-feat-icon">🚙</div><div class="book-feat-label">4×4 expeditions</div></div>
+        <div class="book-feat"><div class="book-feat-icon">✈️</div><div class="book-feat-label">Airport transfers</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Erg Chebbi <span>Luxury</span></div>
+        <p class="footer-desc">Private luxury desert experiences in Merzouga, Morocco. Family-owned and operated since 2012 with a passion for the Sahara.</p>
+      </div>
+      <div>
+        <div class="footer-heading">Experiences</div>
+        <ul class="footer-links">
+          <li><a href="#experiences">Luxury Camp Stays</a></li>
+          <li><a href="#experiences">Camel Trekking</a></li>
+          <li><a href="#experiences">Quad / ATV Tours</a></li>
+          <li><a href="#experiences">4×4 Expeditions</a></li>
+          <li><a href="#experiences">Airport Transfers</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:info@ergchebibiluxury.com">info@ergchebibiluxury.com</a></li>
+          <li><a href="https://wa.me/212600000000">WhatsApp</a></li>
+          <li><a href="#">Merzouga, Morocco</a></li>
+          <li><a href="#">Fast response guaranteed</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Erg Chebbi Luxury · All rights reserved</span>
+      <span class="footer-copy">Merzouga · Erg Chebbi · Morocco 🇲🇦</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ════════════════════════════════════════════
+   ERG CHEBBI LUXURY — MAIN SCRIPT
+   - Unsplash dynamic media per experience
+   - Canvas animated background (scene-aware)
+   - Cursor, reveals, nav, marquee
+════════════════════════════════════════════ */
+
+/* ── EXPERIENCE DATA ── */
+const EXPERIENCES = [
+  {
+    id: 'camp',
+    tag: 'Luxury Camp',
+    title: 'Desert Camp\nStay',
+    desc: 'Spend the night in a private luxury tent amid the golden dunes of Erg Chebbi under a blanket of Saharan stars.',
+    price: '€180',
+    scene: 'camp',
+    // Unsplash: luxury desert tent / camp
+    imgQuery: 'luxury-desert-camp-tent-sahara',
+    imgId: 'photo-1548625149-720754816931', // fallback Unsplash ID
+    videoId: 'YqMbE6xMpCc', // YouTube search hint — not used directly
+    accent: '#c8922a',
+  },
+  {
+    id: 'camel',
+    tag: 'Camel Trekking',
+    title: 'Camel\nTrekking',
+    desc: 'Ride through the sculpted dunes at sunrise or sunset, guided by Berber nomads who know every ridge of Erg Chebbi.',
+    price: '€65',
+    scene: 'camel',
+    imgId: 'photo-1451337516015-6b6e9a44a8a3',
+    accent: '#c8802a',
+  },
+  {
+    id: 'quad',
+    tag: 'Quad / ATV',
+    title: 'Quad &\nATV Tours',
+    desc: 'Feel the rush of speeding across open desert on a private quad adventure — full safety briefing and gear included.',
+    price: '€90',
+    scene: 'quad',
+    imgId: 'photo-1494564605686-2e931f77a8e2',
+    accent: '#c85a2a',
+  },
+  {
+    id: 'fourx4',
+    tag: '4×4 Expeditions',
+    title: 'Private 4×4\nExpedition',
+    desc: 'Reach remote valleys, ancient kasbahs, and hidden oases only accessible by Land Cruiser with a local expert guide.',
+    price: '€220',
+    scene: 'fourx4',
+    imgId: 'photo-1517649763962-0c623066013b',
+    accent: '#7aba50',
+  },
+  {
+    id: 'transfer',
+    tag: 'Airport Transfer',
+    title: 'VIP Airport\nTransfer',
+    desc: 'Seamless private transfers from Ouarzazate, Errachidia, or Marrakech in an air-conditioned 4×4.',
+    price: '€120',
+    scene: 'transfer',
+    imgId: 'photo-1436491865332-7a61a109cc05',
+    accent: '#4a8ac8',
+  },
+  {
+    id: 'custom',
+    tag: 'Custom Tours',
+    title: 'Bespoke\nSahara Tour',
+    desc: 'Design your perfect desert itinerary — combine camp nights, camel rides, quad touring, and cultural visits.',
+    price: 'From €300',
+    scene: 'home',
+    imgId: 'photo-1469474968028-56623f02e42e',
+    accent: '#c8922a',
+  },
+];
+
+/* ── UNSPLASH IMAGE HELPER ── */
+function unsplashUrl(id, w=800, h=1000) {
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
+}
+function unsplashThumb(id, w=60, h=60) {
+  return `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=60`;
+}
+
+/* Gallery images — curated desert Unsplash IDs */
+const GALLERY_IDS = [
+  { id:'photo-1548625149-720754816931', h:500 },
+  { id:'photo-1493246507139-91e8fad9978e', h:350 },
+  { id:'photo-1451337516015-6b6e9a44a8a3', h:420 },
+  { id:'photo-1516483638261-f4dbaf036963', h:300 },
+  { id:'photo-1469474968028-56623f02e42e', h:380 },
+  { id:'photo-1541448559720-4b03a4f2e70b', h:460 },
+  { id:'photo-1508739773434-c26b3d09e071', h:320 },
+  { id:'photo-1529963183134-61a90db47eaf', h:400 },
+];
+
+/* About image */
+const ABOUT_IMG_ID = 'photo-1516483638261-f4dbaf036963';
+
+/* ── BUILD EXPERIENCE CARDS ── */
+function buildExpGrid() {
+  const grid = document.getElementById('exp-grid');
+  grid.innerHTML = EXPERIENCES.map(exp => `
+    <article class="exp-card" data-scene="${exp.scene}"
+             onmouseenter="onCardEnter('${exp.scene}','${exp.accent}')"
+             onmouseleave="onCardLeave()">
+      <div class="exp-card-media">
+        <img src="${unsplashUrl(exp.imgId)}"
+             alt="${exp.tag}"
+             loading="lazy"
+             onerror="this.src='https://images.unsplash.com/photo-1548625149-720754816931?auto=format&fit=crop&w=800&h=1000&q=70'"/>
+      </div>
+      <div class="exp-card-overlay"></div>
+      <div class="exp-card-content">
+        <span class="exp-tag">${exp.tag}</span>
+        <h3 class="exp-title">${exp.title.replace('\n','<br>')}</h3>
+        <p class="exp-desc">${exp.desc}</p>
+        <div class="exp-price">
+          <div>
+            <div class="exp-price-from">Starting from</div>
+            <div class="exp-price-val">${exp.price}</div>
+          </div>
+          <div class="exp-arrow">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+/* ── BUILD GALLERY ── */
+function buildGallery() {
+  const g = document.getElementById('gallery-grid');
+  g.innerHTML = GALLERY_IDS.map(item => `
+    <div class="gallery-item">
+      <div class="gallery-item-overlay"></div>
+      <img src="${unsplashUrl(item.id, 500, item.h)}"
+           alt="Merzouga desert" loading="lazy"
+           onerror="this.parentElement.style.display='none'"/>
+    </div>
+  `).join('');
+}
+
+/* ── ABOUT IMAGE ── */
+function buildAbout() {
+  const img = document.getElementById('about-img');
+  if(img) img.src = unsplashUrl(ABOUT_IMG_ID, 700, 950);
+}
+
+/* ── MARQUEE ── */
+const MARQUEE_WORDS = ['Sahara','Luxury','Merzouga','Desert','Erg Chebbi','Adventure','Authentic','Berber','Stars','Silence','Gold'];
+function buildMarquee() {
+  const t1 = document.getElementById('marquee1');
+  const t2 = document.getElementById('marquee2');
+  const repeat = w => MARQUEE_WORDS.map(m =>
+    `<span class="marquee-item${m===w?' highlight':''}">${m}</span>`
+  ).join('');
+  // double for seamless loop
+  const items = [...MARQUEE_WORDS,...MARQUEE_WORDS].map((m,i)=>
+    `<span class="marquee-item${i===0||i===MARQUEE_WORDS.length?' highlight':''}">${m}</span>`
+  ).join('');
+  t1.innerHTML = items;
+  t2.innerHTML = [...MARQUEE_WORDS,...MARQUEE_WORDS].reverse().map(m=>`<span class="marquee-item">${m}</span>`).join('');
+}
+
+/* ── HERO MEDIA ── */
+const HERO_IMG_ID = 'photo-1548625149-720754816931';
+function buildHero() {
+  const mediaEl = document.getElementById('hero-media');
+  const img = document.createElement('img');
+  img.src = unsplashUrl(HERO_IMG_ID, 1920, 1080);
+  img.alt = 'Erg Chebbi dunes at sunset';
+  img.setAttribute('fetchpriority','high');
+  mediaEl.appendChild(img);
+}
+
+/* ════════════════════════════════════════════
+   CANVAS BACKGROUND SYSTEM
+════════════════════════════════════════════ */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, raf, time = 0;
+let currentScene = 'home';
+let targetScene = 'home';
+let sceneBlend = 1.0;
+
+const SCENES = {
+  home:     { bg:['#0c0804','#1a0e06','#241408'], particles:'sand',   accentRgb:[200,146,42],  speed:0.6 },
+  camp:     { bg:['#08050a','#120a18','#1a1020'], particles:'stars',  accentRgb:[200,146,200], speed:0.3 },
+  camel:    { bg:['#0e0804','#1c1006','#2a1a08'], particles:'wave',   accentRgb:[200,130,60],  speed:0.4 },
+  quad:     { bg:['#0a0804','#180f06','#260000'], particles:'dust',   accentRgb:[220,80,20],   speed:1.8 },
+  fourx4:   { bg:['#060a06','#0c1408','#121e0c'], particles:'dust',   accentRgb:[100,190,80],  speed:1.4 },
+  transfer: { bg:['#04060e','#080e1c','#0c1428'], particles:'stars',  accentRgb:[80,140,230],  speed:0.2 },
+  experiences:{ bg:['#0c0a04','#1a1406','#261c08'], particles:'sand', accentRgb:[210,170,50],  speed:0.5 },
+};
+
+// Particles pool
+const POOL = [];
+const N = 160;
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+
+function rnd(a,b){ return a + Math.random()*(b-a); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+
+function spawnParticle(s) {
+  const sc = SCENES[s]||SCENES.home;
+  const [r,g,b] = sc.accentRgb;
+  const vr = r+rnd(-30,30)|0, vg = g+rnd(-20,20)|0, vb = b+rnd(-20,20)|0;
+  const color = `rgb(${Math.max(0,Math.min(255,vr))},${Math.max(0,Math.min(255,vg))},${Math.max(0,Math.min(255,vb))})`;
+  const type = sc.particles;
+  if(type==='stars') return {
+    x:rnd(0,W), y:rnd(0,H*0.8),
+    vx:rnd(-0.1,0.1), vy:rnd(-0.06,0.0),
+    size:rnd(0.5,2.8), opacity:rnd(0.2,1),
+    color, life:0, maxLife:rnd(250,500), type
+  };
+  if(type==='dust') return {
+    x:rnd(0,W), y:H+10,
+    vx:rnd(-1.2,1.2), vy:rnd(-3,-0.8)*sc.speed,
+    size:rnd(2,9), opacity:rnd(0.3,0.7),
+    color, life:0, maxLife:rnd(80,180), type
+  };
+  if(type==='wave') return {
+    x:W+rnd(0,50), y:rnd(H*0.3,H),
+    vx:rnd(-1.2,-0.3), vy:rnd(-0.2,0.1),
+    size:rnd(4,18), opacity:rnd(0.08,0.4),
+    color, life:0, maxLife:rnd(220,400), type
+  };
+  // sand default
+  return {
+    x:rnd(-20,W+20), y:rnd(H*0.2,H+20),
+    vx:rnd(0.08,0.5), vy:rnd(-0.35,0.08),
+    size:rnd(1,5.5), opacity:rnd(0.08,0.55),
+    color, life:0, maxLife:rnd(180,350), type:'sand'
+  };
+}
+
+function initParticles() {
+  POOL.length = 0;
+  for(let i=0;i<N;i++){
+    const p = spawnParticle(currentScene);
+    p.life = Math.random()*p.maxLife; // pre-age
+    POOL.push(p);
+  }
+}
+
+/* BG gradient colours (interpolated) */
+let bgR1=12,bgG1=8,bgB1=4;
+let bgR2=26,bgG2=14,bgB2=8;
+
+function hexToRgb(hex){
+  const r=parseInt(hex.slice(1,3),16);
+  const g=parseInt(hex.slice(3,5),16);
+  const b=parseInt(hex.slice(5,7),16);
+  return [r,g,b];
+}
+function parseBg(sc){
+  const s=SCENES[sc]||SCENES.home;
+  return s.bg.map(h=>{
+    const m=h.match(/\d+/g);
+    return m ? m.map(Number) : [0,0,0];
+  });
+}
+
+let bg1=[12,8,4], bg2=[26,14,8], bg3=[36,20,12];
+let tbg1=[12,8,4], tbg2=[26,14,8], tbg3=[36,20,12];
+
+function setSceneBg(sc){
+  const cols=parseBg(sc);
+  tbg1=cols[0]||[12,8,4];
+  tbg2=cols[1]||[26,14,8];
+  tbg3=cols[2]||[36,20,12];
+}
+
+function lerpBg(){ bg1=bg1.map((v,i)=>lerp(v,tbg1[i],0.018)); bg2=bg2.map((v,i)=>lerp(v,tbg2[i],0.018)); bg3=bg3.map((v,i)=>lerp(v,tbg3[i],0.018)); }
+
+function drawBg(){
+  const grd=ctx.createLinearGradient(0,0,W*0.4,H);
+  grd.addColorStop(0,`rgb(${bg1.map(Math.round).join(',')})`);
+  grd.addColorStop(0.5,`rgb(${bg2.map(Math.round).join(',')})`);
+  grd.addColorStop(1,`rgb(${bg3.map(Math.round).join(',')})`);
+  ctx.fillStyle=grd;
+  ctx.fillRect(0,0,W,H);
+}
+
+function drawDunes(){
+  const sc=SCENES[currentScene]||SCENES.home;
+  const [r,g,b]=sc.accentRgb;
+  const layers=[
+    {y:0.80, amp:22, freq:0.005, spd:0.0006, op:0.06},
+    {y:0.86, amp:14, freq:0.008, spd:0.0009, op:0.09},
+    {y:0.92, amp:8,  freq:0.012, spd:0.0014, op:0.12},
+  ];
+  layers.forEach(l=>{
+    ctx.save();
+    ctx.globalAlpha=l.op;
+    ctx.fillStyle=`rgb(${r},${g},${b})`;
+    ctx.beginPath();
+    ctx.moveTo(0,H);
+    for(let x=0;x<=W;x+=3){
+      const y=H*l.y+Math.sin(x*l.freq+time*l.spd*1000)*l.amp+Math.cos(x*l.freq*0.7+time*l.spd*700+1)*l.amp*0.4;
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W,H);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  });
+}
+
+function drawParticle(p){
+  const sc=SCENES[currentScene]||SCENES.home;
+  const prog=p.life/p.maxLife;
+  let alpha=prog<0.15?(prog/0.15)*p.opacity:prog>0.75?((1-prog)/0.25)*p.opacity:p.opacity;
+  alpha=Math.max(0,Math.min(1,alpha));
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  if(p.type==='stars'){
+    const tw=0.5+0.5*Math.sin(time*0.04+p.x*0.15);
+    ctx.globalAlpha=alpha*tw;
+    ctx.shadowColor=p.color; ctx.shadowBlur=p.size*4;
+    ctx.fillStyle=p.color;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.size*0.55,0,Math.PI*2); ctx.fill();
+  } else if(p.type==='dust'){
+    const gr=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.size);
+    gr.addColorStop(0,p.color); gr.addColorStop(1,'transparent');
+    ctx.fillStyle=gr;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill();
+  } else {
+    const angle=Math.atan2(p.vy,p.vx);
+    ctx.fillStyle=p.color;
+    ctx.beginPath();
+    ctx.ellipse(p.x,p.y,p.size,p.size*0.45,angle,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+/* Speed lines for quad/4x4 */
+function drawSpeedLines(){
+  const sc=SCENES[currentScene]||SCENES.home;
+  if(sc.particles!=='dust') return;
+  const [r,g,b]=sc.accentRgb;
+  for(let i=0;i<8;i++){
+    const x=(( (i*173+time*sc.speed*0.5)%W+W)%W);
+    const y=H*(0.55+(i/8)*0.35);
+    const len=50+i*25;
+    ctx.save();
+    ctx.globalAlpha=0.07+i%2*0.04;
+    const gr=ctx.createLinearGradient(x-len,y,x,y);
+    gr.addColorStop(0,'transparent');
+    gr.addColorStop(1,`rgb(${r},${g},${b})`);
+    ctx.strokeStyle=gr; ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.moveTo(x-len,y); ctx.lineTo(x,y); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+/* Star constellation lines for transfer */
+function drawConstellations(){
+  const sc=SCENES[currentScene]||SCENES.home;
+  if(sc.particles!=='stars') return;
+  const stars=POOL.filter(p=>p.type==='stars').slice(0,35);
+  const maxD=Math.min(W,H)*0.14;
+  ctx.save();
+  ctx.strokeStyle='rgba(120,180,255,0.07)';
+  ctx.lineWidth=0.7;
+  for(let i=0;i<stars.length;i++){
+    for(let j=i+1;j<stars.length;j++){
+      const dx=stars[i].x-stars[j].x, dy=stars[i].y-stars[j].y;
+      const d=Math.sqrt(dx*dx+dy*dy);
+      if(d<maxD){ ctx.globalAlpha=(1-d/maxD)*0.3; ctx.beginPath(); ctx.moveTo(stars[i].x,stars[i].y); ctx.lineTo(stars[j].x,stars[j].y); ctx.stroke(); }
+    }
+  }
+  ctx.restore();
+}
+
+/* Glow pulse */
+function drawGlow(){
+  const sc=SCENES[currentScene]||SCENES.home;
+  const [r,g,b]=sc.accentRgb;
+  const gr=ctx.createRadialGradient(W/2,H*0.75,0,W/2,H*0.75,W*0.65);
+  gr.addColorStop(0,`rgba(${r},${g},${b},0.09)`);
+  gr.addColorStop(1,'transparent');
+  ctx.save(); ctx.fillStyle=gr; ctx.fillRect(0,0,W,H); ctx.restore();
+}
+
+function frame(){
+  time++;
+  lerpBg();
+  ctx.clearRect(0,0,W,H);
+  drawBg();
+  drawGlow();
+  const showDunes=['home','camp','camel','experiences'].includes(currentScene);
+  if(showDunes) drawDunes();
+  drawSpeedLines();
+  drawConstellations();
+  POOL.forEach((p,i)=>{
+    p.life++; p.x+=p.vx; p.y+=p.vy;
+    drawParticle(p);
+    if(p.life>=p.maxLife||p.x<-60||p.x>W+60||p.y<-60||p.y>H+60)
+      POOL[i]=spawnParticle(currentScene);
+  });
+  raf=requestAnimationFrame(frame);
+}
+
+/* ── SCENE CHANGE ── */
+const SCENE_NAMES = { home:'Desert', camp:'Luxury Camp ✦', camel:'Camel Trails ✦', quad:'Dune Rush ✦', fourx4:'Expedition ✦', transfer:'Night Sky ✦', experiences:'Sahara ✦' };
+let scenePillTimer;
+
+function setScene(sc){
+  if(sc===currentScene) return;
+  currentScene=sc;
+  setSceneBg(sc);
+  // Refresh particle colors gradually
+  POOL.forEach((p,i)=>{ if(Math.random()<0.3) POOL[i]=spawnParticle(sc); });
+  // Flash
+  const flash=document.getElementById('scene-flash');
+  const sc_data=SCENES[sc]||SCENES.home;
+  const [r,g,b]=sc_data.accentRgb;
+  flash.style.background=`rgba(${r},${g},${b},0.06)`;
+  flash.style.opacity='1';
+  setTimeout(()=>flash.style.opacity='0',400);
+  // Pill
+  const pill=document.getElementById('scene-pill');
+  const name=document.getElementById('scene-name');
+  name.textContent=SCENE_NAMES[sc]||'Desert';
+  pill.classList.add('visible');
+  clearTimeout(scenePillTimer);
+  scenePillTimer=setTimeout(()=>pill.classList.remove('visible'),2800);
+}
+
+/* ── CARD HOVER SCENE ── */
+function onCardEnter(sc, accent){
+  setScene(sc);
+}
+function onCardLeave(){
+  setScene('home');
+}
+
+/* ── NAV SCROLL ── */
+function initNav(){
+  const nav=document.getElementById('main-nav');
+  window.addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled', window.scrollY>40);
+  },{passive:true});
+}
+
+/* ── CURSOR ── */
+function initCursor(){
+  const cur=document.getElementById('cursor');
+  const ring=document.getElementById('cursor-ring');
+  if(!cur||!ring) return;
+  let mx=0,my=0,rx=0,ry=0;
+  window.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; },{passive:true});
+  const animCursor=()=>{
+    cur.style.transform=`translate(${mx-6}px,${my-6}px)`;
+    rx=lerp(rx,mx,0.14); ry=lerp(ry,my,0.14);
+    ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+    requestAnimationFrame(animCursor);
+  };
+  animCursor();
+  document.querySelectorAll('a,button,[class*="exp-card"],.gallery-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('hover'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('hover'));
+  });
+}
+
+/* ── REVEAL ON SCROLL ── */
+function initReveals(){
+  const els=document.querySelectorAll('.reveal');
+  if(!els.length) return;
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  },{threshold:0.12});
+  els.forEach(el=>obs.observe(el));
+}
+
+/* ── SECTION SCENE DETECTION ── */
+function initSectionScenes(){
+  const sections=[
+    {id:'hero',     scene:'home'},
+    {id:'experiences', scene:'experiences'},
+    {id:'about',    scene:'camel'},
+    {id:'gallery',  scene:'camp'},
+    {id:'reviews',  scene:'home'},
+    {id:'book',     scene:'transfer'},
+  ];
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const found=sections.find(s=>s.id===e.target.id);
+        if(found) setScene(found.scene);
+      }
+    });
+  },{threshold:0.3});
+  sections.forEach(s=>{
+    const el=document.getElementById(s.id);
+    if(el) obs.observe(el);
+  });
+}
+
+/* ── INIT ALL ── */
+window.addEventListener('load',()=>{
+  buildExpGrid();
+  buildGallery();
+  buildAbout();
+  buildMarquee();
+  buildHero();
+  resize();
+  initParticles();
+  setSceneBg('home');
+  bg1=[12,8,4]; bg2=[26,14,8]; bg3=[36,20,12];
+  tbg1=[...bg1]; tbg2=[...bg2]; tbg3=[...bg3];
+  frame();
+  initNav();
+  initCursor();
+  initReveals();
+  initSectionScenes();
+});
+window.addEventListener('resize',()=>{ resize(); },{ passive:true });
+</script>
+
+</body>
+</html>
